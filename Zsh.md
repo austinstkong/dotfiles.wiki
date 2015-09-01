@@ -14,3 +14,8 @@ If it causes problems with finding zle.so (eg if default install path was change
 To make zsh login shell without root access, add the following to bashrc
 
 ` [ -f $HOME/bin/zsh ] && exec $HOME/local/bin/zsh -l`
+
+## Adding syntax highlighting
+(zsh-syntax-highlighting)[https://github.com/zsh-users/zsh-syntax-highlighting]
+`cd ~/.oh-my-zsh/custom/plugins
+git clone git://github.com/zsh-users/zsh-syntax-highlighting.git` 
