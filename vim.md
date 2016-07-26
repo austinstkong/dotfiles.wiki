@@ -147,3 +147,5 @@
 
 [Enable the use of numpad via PuTTY](http://vim.wikia.com/wiki/PuTTY_numeric_keypad_mappings)
 `Terminal > Features > Disable application keypad mode`
+
+[Vim sensible] (https://github.com/tpope/vim-sensible)
