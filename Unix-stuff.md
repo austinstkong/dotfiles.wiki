@@ -41,6 +41,11 @@
     /usr/{bin,lib,man}          # Expands to `/usr/bin /usr/lib /usr/man'
     /usr/{,local/}{bin,lib,man} # Expands to `/usr/bin /usr/lib /usr/man /usr/local/bin /usr/local/lib /usr/local/man'
 
+    {1..100}     # sequence of numbers 1 2 ... 99 100
+    {01..100}    # with zero paddings
+    {1..100..3}  # by steps of 3
+    {100..1..-1} # by steps if -3
+
 ## I/O redirection
 
     foo > bar        # Redirects the output of `foo' to the file `bar'
