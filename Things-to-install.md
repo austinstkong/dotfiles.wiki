@@ -25,7 +25,11 @@ Fortran and OpenMPI
 ## Updating
 
     sudo apt-get update
-    sudo apt-get updgrade
+    sudo apt-get upgrade
+
+## Search for packages
+
+    apt-cache search keywords
 
 # Others
  - [VLC](http://www.videolan.org/vlc/)
