@@ -2,7 +2,6 @@
 
 Useful links
  - [Git book](https://git-scm.com/book/en/v2)
- - [SO checkout remote git branch](http://stackoverflow.com/questions/1783405/checkout-remote-git-branch)
  - [Resolve git conflicts](https://developer.atlassian.com/blog/2015/12/tips-tools-to-solve-git-conflicts/)
  - [A cheatsheet](http://luisbg.blogalia.com//historias/76017)
 
@@ -44,11 +43,14 @@ Download and merge changes -  remote (origin) -> local branch (master)
 
     git pull origin master
 
+## View commits
+
 Show changes from last 2 commits
 
     git log -p -2
 
 Fancy
+
     git log --oneline --decorate --graph --all
 
 Pretty and fancy
@@ -60,11 +62,6 @@ Show commit statistics
     git log --stat
     git commit -a -m "commit all"
     git commit -m "message"
-
-    git remote show origin
-    git remote
-    git remote -v
-
 
 ## Fetching
 
@@ -88,72 +85,39 @@ can't push due to conflict? **use with caution**
 
     git pull --rebase origin master
 
+
 ## Branching
 
-list branches
+List branches
 
     git branch
+    git branch --all
 
-list remote tracking branches
+List remote tracking branches
 
-    git branch -r
+    git branch -all
     git branch -vv
 
-activate/checkout
+Activate/checkout branch
 
     git checkout <branch>
 
-create branch
+Create branch
 
     git branch <branch>
 
-rename current branch
-
-    git branch -m <renamed_branch>
-
-create new branch and checkout
+Create new branch and checkout
 
     git checkout -b <new_branch>
 
-delete branch
+Rename current branch
+
+    git branch -m <renamed_branch>
+
+Delete branch
 
     git branch -d <name>
 
-delete remote branch
-
-    git push origin --delete <name>
-
-list remote branches
-
-    git ls-remote origin
-
-push CURRENTLY ACTIVE branch to repo _can create a new branch at repo origin_
-
-    git push origin <branch>
-
-pull down a remote branch to CURRENTLY ACTIVE local branch **MUST CREATE A LOCAL BRANCH FIRST OR IT WILL OVER WRITE THINGS**
-
-    git checkout -b <branch>
-    git pull origin <branch>
-
-setup branch to remotely track (and shorthand)
-
-    git checkout -b [branch] [remotename]/[branch]
-    git checkout --track origin/serverfix
-
-Set upstream branch to existing
-
-    git branch -u origin/serverfix
-
-Set to track
-
-    git branch --set-upstream dimension origin/dimension 
-
-delete remote
-    git push origin --delete serverfix
-
-    git status
-    git clone ssh://austin@129.94.56.43:2052/share/share1/tpdf/tpdf.git tpdf
 
 ## Merging
 
@@ -201,6 +165,7 @@ Create local repo then add remote
     git remote add origin git@example.com:my_project.git
     git push -u origin master
 
+
 ## Stashing
 
 Hide uncommitted changes
@@ -227,7 +192,54 @@ Stash unapply
 
     git stash show -p stash@{0} | git apply -R
 
-
 Create branch from stash
 
-    git stash branch testchanges
+    git stash branch <new_branch>
+
+
+## Upstream/origin stuff
+
+[SO checkout remote git branch](http://stackoverflow.com/questions/1783405/checkout-remote-git-branch)
+
+Setup branch to remotely track (and shorthand)
+
+    git checkout -b [branch] [remotename]/[branch]
+    git checkout --track origin/serverfix
+
+Set upstream branch to an existing branch
+
+    git branch -u origin/serverfix
+
+Set to branch track upstream
+
+    git branch --set-upstream dimension origin/dimension 
+
+list remote branches
+
+    git ls-remote origin
+
+push CURRENTLY ACTIVE branch to repo _can create a new branch at repo origin_
+
+    git push origin <branch>
+
+pull down a remote branch to CURRENTLY ACTIVE local branch **MUST CREATE A LOCAL BRANCH FIRST OR IT WILL OVER WRITE THINGS**
+
+    git checkout -b <branch>
+    git pull origin <branch>
+
+Delete remote branch
+
+    git push origin --delete serverfix
+    git push origin --delete <name>
+
+Show origin URL
+
+    git remote -v
+
+Look at origin details
+
+    git remote show origin
+
+[Update origin URL](https://help.github.com/articles/changing-a-remote-s-url/)
+
+    git remote set-url <URL>
