@@ -211,6 +211,12 @@ Display / after directories, @ for sym link, * for executables etc
 
     ls -F
 
+Copy files, `-p`preserving timestamps "last modified" time-stamp  and `-r` recursively for directories
+
+   cp -pr src dest
+
+Interactive flag `-i` for `mv` and `rm` asking confirmation for each file.
+
 
 ### Archiving and compressing
 [Source](http://www.thegeekstuff.com/2010/04/unix-tar-command-examples/)
