@@ -154,3 +154,18 @@
  - [Nested tmux](https://yanoobblog.wordpress.com/2013/06/03/tmux-in-a-nutshell-literally-ssh-and-multiple-tmux-nested/)
  - [More on nesting](http://www.stahlke.org/dan/tmux-nested/)
  - [scroll copy mode](https://github.com/NHDaly/tmux-scroll-copy-mode)
+
+# Setup `tmux`
+
+[Installing tmux without admin] (https://gist.github.com/albd/d397678a499f6d434558)
+
+[Install tmux locally](https://gist.github.com/ryin/3106801)
+
+[tmux plugin manager] (https://github.com/tmux-plugins/tpm)
+
+    git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+    prefix + I #Installs new plugins from GitHub or any other git repository and refreshes TMUX environment
+    prefix + U #updates plugin(s)
+    prefix + alt + u #remove/uninstall plugins not on the plugin list
+
+[tmux sensible] (https://github.com/tmux-plugins/tmux-sensible)
