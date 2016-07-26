@@ -1,6 +1,8 @@
 # Ranger
 
-[Link](https://www.digitalocean.com/community/tutorials/installing-and-using-ranger-a-terminal-file-manager-on-a-ubuntu-vps)
+[Installing and using ranger](https://www.digitalocean.com/community/tutorials/installing-and-using-ranger-a-terminal-file-manager-on-a-ubuntu-vps)
+
+[`man ranger`](http://ranger.nongnu.org/ranger.1.html)
 
 Packages to install: 
 
