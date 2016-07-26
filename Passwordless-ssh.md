@@ -11,5 +11,5 @@
 
 ## Link dump
  - http://www.tecmint.com/ssh-passwordless-login-with-putty/
- - ttp://www.tecmint.com/ssh-passwordless-login-using-ssh-keygen-in-5-easy-steps/
+ - http://www.tecmint.com/ssh-passwordless-login-using-ssh-keygen-in-5-easy-steps/
  - http://arbib.it/2008/08/05/shortest-passwordless-ssh-tutorial-ever/
