@@ -226,6 +226,7 @@ Create directory with parents
 
     mkdir -p path/to/dir
 
+Rename multiple files with `rename` or `prename`
 
 ### Archiving and compressing
 [Source](http://www.thegeekstuff.com/2010/04/unix-tar-command-examples/)
@@ -299,7 +300,7 @@ Get total usage only
 Free space
     df -h
 
-How much disk quota do I have? "Blocks" is how many disk blocks you are using, in chunks of 1 kB
+Check disk quota. "Blocks" is how many disk blocks you are using, in chunks of 1 kB
 
     quota -s
 
