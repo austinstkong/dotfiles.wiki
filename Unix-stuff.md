@@ -406,3 +406,7 @@ Copy files
 Get CPU info
 
     /bin/cat /proc/cpuinfo | grep 'processor|model name|chache size|core|sibiling|physical'
+
+## Link dump
+
+[Conquering the command line](http://conqueringthecommandline.com/book/frontmatter)
