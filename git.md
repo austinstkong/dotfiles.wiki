@@ -242,4 +242,4 @@ Look at origin details
 
 [Update origin URL](https://help.github.com/articles/changing-a-remote-s-url/)
 
-    git remote set-url <URL>
+    git remote set-url origin <URL>
