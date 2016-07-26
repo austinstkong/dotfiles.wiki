@@ -1,12 +1,12 @@
-# Unix terminal cheatsheet
+# Unix cheatsheet
 
-## Bash stuff
+## Bash
+
 [Source](https://luv.asn.au/overheads/bash.html)
 
 ### History
-    !!       # rerun last command
+
     sudo !!  # run last as sudo
-    ^foo^bar # search foo and replace bar in last command once
 
     !!                     # The previous command
     !-5                    # The fifth last command
@@ -23,8 +23,8 @@
 [Source](http://tldp.org/LDP/abs/html/internalvariables.html)
 
  - `$PS1` This is the main prompt, seen at the command-line.
- -`$PS2` The secondary prompt, seen when additional input is expected. It displays as ">".
- -`$PS3` The tertiary prompt, displayed in a select loop.
+ - `$PS2` The secondary prompt, seen when additional input is expected. It displays as ">".
+ - `$PS3` The tertiary prompt, displayed in a select loop.
  - `$PS4` The quartenary prompt, shown at the beginning of each line of output when invoking a script with the -x [verbose trace] option. It displays as "+".
 
 ## Globbing
@@ -61,37 +61,10 @@
     1 # stdout
     2 # stderr
 
-## Shell commands
 
-### Basics
+## Manipulate text
 
-Run commands without alias
-
-    \ls
-
-Create symbolic link
-
-    ln -s /share/share3/austin/tpdf ./tpdf
-
-Shows _physical_ directory path, ignoring symlinks
-
-    pwd -P
-
-Shows _logical_ directory with symlinks
-
-    pwd -L
-
-Recursively list sub directories; sort by  `-t` time, `-S` size, `-r` reverse order
-
-    ls -R
-
-Display / after directories, @ for sym link, * for executables etc
-
-    ls -F
-
-
-### `cat`, `head`, `tail`, `less`
-
+### Display text files
 Show line number
 
     cat -n file
@@ -141,7 +114,8 @@ Monitor if file is renamed/recreated/deleted
 Counts default `-w' words, `-l` lines, `-c` bytes, also `-m` chars
     wc *.f90
 
-### `diff`
+
+### Examine differences
 
  - `-q` brief, difference only
  - `-y` side by side, 2 columns
@@ -153,8 +127,7 @@ Compare binary files
     cmp -l file1 file2
 
 
-### `grep`, `cut`, `sed`
-
+### Edit lines and text
 [Source](http://www.codecoffee.com/tipsforlinux/articles/25.html)
 
 Extended grep
@@ -202,34 +175,6 @@ Take 10th/first 10/10th to last/10th to 20th characters per line
     cat file | cut -c10
     cat file | cut -c10-20
 
-### `find`
-
-Search for files, kill errors
-
-    find / -name '*.f90' 2> /dev/null
-
-Search and execute a command on those found, chained
-
-    find .. -name "*.mod" -exec rm {} \; ; find .. -name "*.o" -exec rm {} \; ;
-
-
-### `rsync` and `scp`
-
-Syncing files between two locations
-    rsync -rvu -e 'ssh -p 2222' local_folder user@255.255.255.255:~/remote
-    rsync -rvu local_folder user@server:~/remote/folder
-
- - `-h` human readable
- - `-r` recursive 
- - `-u` update 
- - `-P` partial&progress
- - `-v` verbose 
- - `-n` dryrun
-
-Copy files
-
-    scp -P 2052 ~/.ssh/id_dsa.pub remote:~/
-
 
 ### `tee`
 
@@ -238,28 +183,33 @@ Print to `stdout` and writes to file(s)
     ls | tee –a appendFile
     ls | tee multiple files file1
 
+## Unix command tools
 
-## Misc commands
+### Basics
 
-[Change grub listing](http://ubuntuforums.org/showthread.php?t=1287602)
+Run commands without alias
 
-    who       # is logged on
-    whoami    # my username
-    id        # group info
-    env       # run a program in a modified environment
-    date
-    hostname
-    uname     # linux os info
-    finger    # lookup user
-    chfn      # update finger info, also see ~/.path, ~/.projects
-    which cat # locates a command, shows path
-    printenv  # print all defined (environemnt) variables
-    lspci     # list pci devices
-    lsblk
+    \ls
 
-Get CPU info
+Create symbolic link
 
-    /bin/cat /proc/cpuinfo | grep 'processor|model name|chache size|core|sibiling|physical'
+    ln -s /share/share3/austin/tpdf ./tpdf
+
+Shows _physical_ directory path, ignoring symlinks
+
+    pwd -P
+
+Shows _logical_ directory with symlinks
+
+    pwd -L
+
+Recursively list sub directories; sort by  `-t` time, `-S` size, `-r` reverse order
+
+    ls -R
+
+Display / after directories, @ for sym link, * for executables etc
+
+    ls -F
 
 
 ### Archiving and compressing
@@ -304,7 +254,25 @@ Difference between gzip archive file and file system
     tar dfz file_name.tgz
 
 
-### Check disk usage/free space
+### Background tasks
+Run a background process
+
+    nohup tar cvzf 1401.tar.gz 1401/ > 1401.out &> 1401.err1 &
+
+`CTRL + Z` to move currently running tasks to background
+
+`fg` to bring back to foreground
+
+
+### Check running processes
+`-f` for more info,  `-H` for tree view
+
+    ps -edHf | grep austin
+    ps aux
+    ps axjf
+
+
+### Disk usage
 Get total usage only
 
     du -ch | grep total
@@ -319,42 +287,6 @@ Free space
 How much disk quota do I have? "Blocks" is how many disk blocks you are using, in chunks of 1 kB
 
     quota -s
-
-
-### Background tasks
-Run a background process
-
-    nohup tar cvzf 1401.tar.gz 1401/ > 1401.out &> 1401.err1 &
-
-`CTRL + Z` to move currently running tasks to background
-
-`fg` to bring back to foreground
-### Check running processes
-`-f` for more info,  `-H` for tree view
-
-    ps -edHf | grep austin
-    ps aux
-    ps axjf
-
-
-### Mount a partition/iso image
-
-    sudo mount -t ext4 /dev/sda3 /mnt/scratch
-    sudo mount -t iso9600 -o loop /path/to.iso /mnt/iso
-
-[Source](http://community.linuxmint.com/tutorial/view/1513)
->Technically a loop device is a block device that writes to a file, rather than a piece of hardware. So you always use/need to use the loop back device when mounting a file.
->Auto mount drives through /etc/fstab or PySDM (Python Storage Disk Manager) or Disks in menu
-
-    /dev/disk/by-uuid/* /scratch ext4 rw,suid,dev,exec,auto,user,async
-
-Unmount
-
-    sudo umount /mnt/scratch
-
-List disks/drives
-
-    sudo fdisk -l
 
 
 ### File permissions
@@ -402,3 +334,75 @@ Print last 10 lines then monitor for updates and print them
 Monitor if file is renamed/recreated/deleted
 
     tail -F file
+
+
+### Mount a partition/iso image
+
+    sudo mount -t ext4 /dev/sda3 /mnt/scratch
+    sudo mount -t iso9600 -o loop /path/to.iso /mnt/iso
+
+[Source](http://community.linuxmint.com/tutorial/view/1513)
+>Technically a loop device is a block device that writes to a file, rather than a piece of hardware. So you always use/need to use the loop back device when mounting a file.
+>Auto mount drives through /etc/fstab or PySDM (Python Storage Disk Manager) or Disks in menu
+
+    /dev/disk/by-uuid/* /scratch ext4 rw,suid,dev,exec,auto,user,async
+
+Unmount
+
+    sudo umount /mnt/scratch
+
+List disks/drives
+
+    sudo fdisk -l
+
+
+### Search for files
+
+Search for files, kill errors
+
+    find / -name '*.f90' 2> /dev/null
+
+Search and execute a command on those found, chained
+
+    find .. -name "*.mod" -exec rm {} \; ; find .. -name "*.o" -exec rm {} \; ;
+
+
+### Synchronise files remotely
+
+Syncing files between two locations
+    rsync -rvu -e 'ssh -p 2222' local_folder user@255.255.255.255:~/remote
+    rsync -rvu local_folder user@server:~/remote/folder
+
+ - `-h` human readable
+ - `-r` recursive 
+ - `-u` update 
+ - `-P` partial&progress
+ - `-v` verbose 
+ - `-n` dryrun
+
+Copy files
+
+    scp -P 2052 ~/.ssh/id_dsa.pub remote:~/
+
+
+## Misc commands
+
+[Change grub listing](http://ubuntuforums.org/showthread.php?t=1287602)
+
+    who       # is logged on
+    whoami    # my username
+    id        # group info
+    env       # run a program in a modified environment
+    date
+    hostname
+    uname     # linux os info
+    finger    # lookup user
+    chfn      # update finger info, also see ~/.path, ~/.projects
+    which cat # locates a command, shows path
+    printenv  # print all defined (environemnt) variables
+    lspci     # list pci devices
+    lsblk
+
+Get CPU info
+
+    /bin/cat /proc/cpuinfo | grep 'processor|model name|chache size|core|sibiling|physical'
