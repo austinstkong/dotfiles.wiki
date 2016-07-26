@@ -4,7 +4,7 @@
     local$ scp ~/.ssh/id_dsa.pub remote:~/
     local$ ssh username@remote
     remote$ cat ~/id_dsa.pub >> ~/.ssh/authorized_keys
-    remote$ chmod 644 ~/.ssh/authorized_keys
+    remote$ chmod 600 ~/.ssh/authorized_keys
     remote$ rm ~/id_dsa.pub
     remote$ exit
     local$ ssh username@remote
