@@ -145,19 +145,20 @@
 
 ## Link dump
 
- - [A tmux Crash Course](https://robots.thoughtbot.com/a-tmux-crash-course)
+ - [A `tmux` Crash Course](https://robots.thoughtbot.com/a-tmux-crash-course)
  - [learnxinyminutes](https://learnxinyminutes.com/docs/tmux/)
  - [A cheatsheet](http://alvinalexander.com/linux-unix/tmux-cheat-sheet-commands-pdf)
  - [Another cheatsheet](https://gist.github.com/MohamedAlaa/2961058)
  - [More cheatsheet](https://gist.github.com/henrik/1967800)
- - [A tmux Primer](https://danielmiessler.com/study/tmux/#reference)
- - [Nested tmux](https://yanoobblog.wordpress.com/2013/06/03/tmux-in-a-nutshell-literally-ssh-and-multiple-tmux-nested/)
+ - [`tmux` and `screen` cheatsheet](http://www.dayid.org/comp/tm.html)
+ - [A `tmux` Primer](https://danielmiessler.com/study/tmux/#reference)
+ - [Nested `tmux`](https://yanoobblog.wordpress.com/2013/06/03/tmux-in-a-nutshell-literally-ssh-and-multiple-tmux-nested/)
  - [More on nesting](http://www.stahlke.org/dan/tmux-nested/)
  - [scroll copy mode](https://github.com/NHDaly/tmux-scroll-copy-mode)
 
 # Setup `tmux`
 
-[Installing tmux without admin] (https://gist.github.com/albd/d397678a499f6d434558)
+[Installing `tmux` without admin] (https://gist.github.com/albd/d397678a499f6d434558)
 
 [Install tmux locally](https://gist.github.com/ryin/3106801)
 
