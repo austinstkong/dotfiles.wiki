@@ -406,23 +406,31 @@ Copy files
 
 [Change grub listing](http://ubuntuforums.org/showthread.php?t=1287602)
 
-    who       # is logged on
+    finger    # lookup a user
+    who       # is currently logged on
     whoami    # my username
     id        # group info
-    env       # run a program in a modified environment
-    date
+    uname     # linux OS info
     hostname
-    uname     # linux os info
-    finger    # lookup user
-    chfn      # update finger info, also see ~/.path, ~/.projects
-    which cat # locates a command, shows path
     printenv  # print all defined (environemnt) variables
-    lspci     # list pci devices
-    lsblk
+    date
 
-Get CPU info
+    env       # run a program in a modified environment
+    
+
+Locates a command and shows path to it
+
+    which cat
+
+Update `finger` info, also see ~/.path, ~/.projects
+
+    chfn
+
+Get CPU info and others
 
     /bin/cat /proc/cpuinfo | grep 'processor|model name|chache size|core|sibiling|physical'
+    lspci     # list pci devices
+    lsblk
 
 ## Link dump
 
