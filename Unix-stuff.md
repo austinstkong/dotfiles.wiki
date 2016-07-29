@@ -387,8 +387,8 @@ Search and execute a command on those found, chained
 ### Synchronise files remotely
 
 Syncing files between two locations
+
     rsync -rvu -e 'ssh -p 2222' local_folder user@255.255.255.255:~/remote
-    rsync -rvu local_folder user@server:~/remote/folder
 
  - `-h` human readable
  - `-r` recursive 
