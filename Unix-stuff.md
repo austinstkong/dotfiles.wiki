@@ -293,9 +293,10 @@ Get total usage only
 
     du -ch | grep total
 
- - `-h` show human readable file sizes
- - `-s` grand total usage of directory
- - `-c` adds total to last line of normal listing
+ - `-h` show file sizes in human readable format
+ - `-s` sumarise, display a total only
+ - `-c` total, produce a grand total
+ - `-a` all, show sizes of files, not just directories
 
 Free space
     df -h
