@@ -418,9 +418,9 @@ Copy files
     env       # run a program in a modified environment
     
 
-Locates a command and shows path to it
+Locates a command and returns the pathnames to it in the current environment, `-a` prints all matching pathnames
 
-    which cat
+    which -a cat
 
 Update `finger` info, also see ~/.path, ~/.projects
 
