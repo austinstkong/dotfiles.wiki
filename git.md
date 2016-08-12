@@ -132,7 +132,7 @@ rebase (let branch catch up to master)
 
     git checkout <branch>
 
-use meld or alike to fix merge conficts
+use meld or alike to fix merge conflicts
 
     git mergetool
 
@@ -222,7 +222,7 @@ push CURRENTLY ACTIVE branch to repo _can create a new branch at repo origin_
 
     git push origin <branch>
 
-pull down a remote branch to CURRENTLY ACTIVE local branch **MUST CREATE A LOCAL BRANCH FIRST OR IT WILL OVER WRITE THINGS**
+pull down a remote branch to CURRENTLY ACTIVE local branch **MUST CREATE A LOCAL BRANCH FIRST OR IT WILL OVERWRITE THINGS**
 
     git checkout -b <branch>
     git pull origin <branch>
