@@ -388,12 +388,14 @@ Search and execute a command on those found, chained
 
 Syncing files between two locations
 
-    rsync -rvu -e 'ssh -p 2222' local_folder user@255.255.255.255:~/remote
+    rsync -rvuPS -e 'ssh -p 2222' local_folder user@255.255.255.255:~/remote
 
+ - `-a` archive `-rlptgoD`
  - `-h` human readable
  - `-r` recursive 
  - `-u` update 
  - `-P` partial&progress
+ - `-S` sparse
  - `-v` verbose 
  - `-n` dryrun
 
