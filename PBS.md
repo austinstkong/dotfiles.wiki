@@ -112,12 +112,29 @@ Node status with headers
 
 ## Example scripts
 
+    #!/bin/bash
+    #PBS -N name
+    #PBS -P projectcode
+    #PBS -q queue
+    #PBS -l walltime=4:00:00
+    #PBS -l mem=32GB 
+    #PBS -l ncpus=64
+    #PBS -l wd                          # Set current directory as the working directory
+    #PBS -M email
+    #PBS -m abe
+
+    # Set the stacksize to unlimited or you'll get segmentation problems.
+    ulimit -s unlimited
+
+    mpirun -n 64 ./executable
+
 Set filename for output and err file
 
     #PBS -j oe
     #PBS -o /home/z1234567/results/Output_Report
 
-    # Seperate named out/err files
+Separate named out/err files
+
     #PBS -o /home/z1234567/results/Output_Report
     #PBS -e /home/z1234567/results/Error_Report
 
