@@ -8,13 +8,25 @@ Job submission
 
     sbatch script
 
+Start interactive job
+
+    srun --pty -p partition -t d-h:m:s --mem 1000 /bin/bash /bin/hostname
+
 Job deletion
 
     scancel jobid
 
+Queue list
+
+    squeue
+
 Job status
 
     squeue jobid
+
+Jobs belonging to you
+
+    squeue -u $USER
 
 Job hold
 
@@ -24,9 +36,9 @@ Job release
 
     scontrol release jobid
 
-Queue list
+To rerun a job (kill it and then restart it)
 
-    squeue
+    scontrol requeue jobid
 
 Node list
 
@@ -36,25 +48,15 @@ Cluster status
 
     sinfo
 
-GUI
+GUI version
 
     sview
 
 To see which nodes exist on the cluster: `rocks list host or sinfo -N`
 
-To see jobs belonging to you: `squeue -u $USER`
+To see when a job will start: `squeue --start [-j jobid]`
 
-To see when a job will start: `squeue --start [-j jobnumber]`
-
-For more detailed information: `scontrol show job jobnumber`
-
-To delete a queued job (whether running or not): `scancel jobnumber ...`
-
-To place a job on hold: `scontrol hold jobnumber`
-
-To release a job currently on hold: `scontrol release jobnumber`
-
-To rerun a job (kill it and then restart it): `scontrol requeue jobnumber`
+For more detailed information: `scontrol show job jobid`
 
 To change one or more settings for a job (use with care!): 
 
@@ -79,6 +81,7 @@ To change one or more settings for a job (use with care!):
 ### Sample job script
 
     #!/bin/bash
+    #SBATCH --job-name=job_name     # Job name
     #SBATCH --time=[days-]hh:mm:ss  # How much time is required
     #SBATCH -t mins                 # 
 
