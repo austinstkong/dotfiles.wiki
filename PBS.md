@@ -72,6 +72,8 @@ for `STDOUT` and
 
 to see the `STDERR`.
 
+On raijin, `qls jobid` shows the content of the `jobfs` directory, `qcat jobid` shows its `stdout` and `stderr`, `qcp jobid` copies contents from the jobfs directory.
+
 To see a complete list of jobs running and queued you can use the `showq` command. 
 Typing it will show you the the jobs that are active (i.e. currently running on a compute node), idle (i.e. waiting for the required resources to become available on a node that can be used by the job) and blocked (i.e. currently being blocked from running due to the number of cores or amount of memory available to the individual or research group already being used). 
 
