@@ -275,13 +275,13 @@ Run a background process
 
     nohup tar cvzf 1401.tar.gz 1401/ > 1401.out &> 1401.err1 &
 
+If you forget the `&`, temporarily suspend the job with `CTRL + Z` then run it in the background with `bg`.
+
 Monitor tasks currently running
 
     jobs -l
 
-`CTRL + Z` to move currently running tasks to background
-
-`fg` to bring back to foreground
+Bring jobs suspended bu `CTRL + Z` back to foreground with `fg`.
 
 
 ### Check running processes
@@ -291,6 +291,8 @@ Monitor tasks currently running
     ps aux
     ps xuf
 
+
+`top`
 
 ### Disk usage
 Get total usage only
