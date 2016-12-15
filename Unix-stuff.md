@@ -285,11 +285,11 @@ Monitor tasks currently running
 
 
 ### Check running processes
-`-f` for more info,  `-H` for tree view
+`-f` for more info,  `-H` process hierarchy, `f` forest/tree view, `a` all processes, `u` user oriented (usage detail)
 
     ps -edHf | grep austin
     ps aux
-    ps axjf
+    ps xuf
 
 
 ### Disk usage
