@@ -438,6 +438,10 @@ Get CPU info and others
     lspci     # list pci devices
     lsblk
 
+List open files
+
+    lsof -u $USER
+
 ## Link dump
 
 [Conquering the command line](http://conqueringthecommandline.com/book/frontmatter)
