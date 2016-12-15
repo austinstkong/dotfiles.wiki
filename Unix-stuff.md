@@ -275,6 +275,10 @@ Run a background process
 
     nohup tar cvzf 1401.tar.gz 1401/ > 1401.out &> 1401.err1 &
 
+Monitor tasks currently running
+
+    jobs -l
+
 `CTRL + Z` to move currently running tasks to background
 
 `fg` to bring back to foreground
