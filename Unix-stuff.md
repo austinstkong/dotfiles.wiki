@@ -297,9 +297,9 @@ Kill processes with
 
     kill -9 [PID]
 
- - _SIGHUP_ (**1**) – Hangup detected on controlling terminal or death of controlling process. Use SIGHUP to reload configuration files and open/close log files.
- - _SIGKILL_ (**9**) – Kill signal. Use SIGKILL as a last resort to kill process. This will not save data or cleaning kill the process.
- - _SIGTERM_ (**15**) – Termination signal. This is the default and safest way to kill process.
+ - `SIGHUP` (**1**) – Hangup detected on controlling terminal or death of controlling process. Use `SIGHUP` to reload configuration files and open/close log files.
+ - `SIGKILL` (**9**) – Kill signal. Use `SIGKILL` as a last resort to kill process. This will not save data or cleaning kill the process.
+ - `SIGTERM` (**15**) – Termination signal. This is the default and safest way to kill process.
 
 [Link](https://www.cyberciti.biz/faq/kill-process-in-linux-or-terminate-a-process-in-unix-or-linux-systems/)
 
