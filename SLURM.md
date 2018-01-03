@@ -1,4 +1,4 @@
-#SLURM cheatsheet
+# SLURM cheatsheet
 Simple Linux Utility for Resource Management
 
 [Getting started](http://cfdlab.unsw.wikispaces.net/Getting+Started)
