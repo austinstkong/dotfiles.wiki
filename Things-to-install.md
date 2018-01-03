@@ -39,4 +39,4 @@ Fortran and OpenMPI
  - [WinSCP](https://winscp.net/eng/download.php)
  - [Filezilla](https://filezilla-project.org/download.php?type=client)
  - [Sublime Text](https://www.sublimetext.com/)
- - [atom](atom.io)
+ - [atom.io](https://atom.io/)
