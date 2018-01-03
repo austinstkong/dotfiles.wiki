@@ -1,5 +1,6 @@
-# GNU Readline keyboard shortcuts
-`nano` and `emacs` compatible
+# Keyboard shortcuts for working with readline
+
+aka `nano` and `emacs` compatible keys
 
 `C-[key]` mean `CTRL + [key]`
 
