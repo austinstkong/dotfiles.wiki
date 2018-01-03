@@ -1,20 +1,50 @@
 # Getting started
 
-`sudo apt install python3-pip`
+[Django 2.0 Documentation](https://docs.djangoproject.com/en/2.0/)
 
-`pip3 install Django`
-
-`python3 -m django --version`
+    sudo apt install python3-pip
+    sudo pip3 install Django
+    python3 -m django --version
 
 ## Virtual environment
 
 `pip3 install virtualenv`
 
-``virtualenv --python=`which python3` ~/.virtualenvs/djangodev``
+Create environment
 
-`source ~/.virtualenvs/djangodev/bin/activate`
+    virtualenv --python=`which python3` ~/.virtualenvs/djangodev
 
-`deactivate`
+Activate env `source ~/.virtualenvs/djangodev/bin/activate`
+
+Deactivate env `deactivate`
+
+## Creating a project
+
+    django-admin startproject mysite
+
+Create an app
+
+    python manage.py startapp polls
+
+Migrate database
+
+    python manage.py makemigrations polls
+    python manage.py sqlmigrate polls 0001
+    python manage.py migrate
+
+Run a local test server  at http://127.0.0.1:8000
+
+    python manage.py runserver
+
+**Don't run it with SSL enabled**
+
+## Direct API access
+
+    python manage.py shell
+
+## Create admin user
+
+    python manage.py createsuperuser
 
 # Django on [Heroku](https://www.heroku.com)
 
@@ -22,19 +52,22 @@
 
 [Deploying Python on Heroku](https://devcenter.heroku.com/articles/deploying-python)
 
+Create a project with
+
+    django-admin startproject --template=https://github.com/heroku/heroku-django-template/archive/master.zip --name=Procfile  mysite
+
 Procfile
 
     web: gunicorn myproject.wsgi --log-file -
 
-`django-admin startproject --template=https://github.com/heroku/heroku-django-template/archive/master.zip --name=Procfile  mysite`
 
 In an existing `git` repo, creates an appropriate remote
 
-`heroku create`
+    heroku create
 
 Run local server
 
-`heroku local web`
+    heroku local web
 
 One-off dynos
 
@@ -44,11 +77,17 @@ One-off dynos
 
 ## Dependencies
 
-`pip install gunicorn dj-database-url whitenoise psycopg2`
+Required to run on heroku
 
-`pip freeze > requirements.txt`
+    pip install gunicorn dj-database-url whitenoise psycopg2
 
-`pip install -r requirements.txt`
+Create list
+
+    pip freeze > requirements.txt
+
+Install from list
+
+    pip install -r requirements.txt
 
 # Django on [Python Anywhere](https://www.pythonanywhere.com/)
 
