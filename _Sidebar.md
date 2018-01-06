@@ -2,19 +2,21 @@
 
 * [Django](Django)
 * [git](git)
-* [atom.io](atom.io)
+* Text editors
+  * [atom.io](atom.io)
+  * [Vi IMproved](vim)
+  * [GNU Emacs](emacs)
 * [MS Windows Stuff](MS-Windows-Stuff)
   * [PuTTY](PuTTY)
 * [Unix Stuff](Unix-Stuff)
   * [Shell scripting](Shell-scripting)
   * [GNU Readline](GNU-Readline)
-  * [vim](vim)
-  * [zsh](zsh)
   * [less](less)
+  * [zsh](zsh)
   * [tmux](tmux)
   * [Ranger](Ranger)
   * [Things to install](Things-to-install)
   * [Passwordless ssh](Passwordless-ssh)
-* Others
+* HPC job managers
   * [SLURM](SLURM)
   * [PBS](PBS)
