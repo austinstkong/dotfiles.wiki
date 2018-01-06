@@ -46,7 +46,17 @@ Run a local test server  at http://127.0.0.1:8000
 
     python manage.py createsuperuser
 
+## Debugging
+
+In `mysite/settings.py` set the flag `DEBUG=True`
+
+Find missing static files and see where they are pulled from
+
+    django-admin findstatic staticfile [staticfile ...]
+
 # Django on [Heroku](https://www.heroku.com)
+
+[Getting Started on Heroku with Python](https://devcenter.heroku.com/articles/getting-started-with-python)
 
 [Configuring Django app](https://devcenter.heroku.com/articles/django-app-configuration/)
 
@@ -69,11 +79,45 @@ Run local server
 
     heroku local web
 
-One-off dynos
+One-off dynos (remote terminal)
 
     heroku run [bash|python]
+    heroku run python manage.py shell
 
-`heroku run python manage.py syncdb`
+Manage staticfiles
+
+    python manage.py collectstatic
+
+Setup remote db
+
+    heroku run python manage.py makemigrations
+    heroku run python manage.py migrate
+
+Check/manage resources
+
+    heroku ps
+    heroku ps:scale web=0
+    heroku ps:scale web=1
+
+View logs
+
+    heroku logs --tail
+
+Open app
+    heroku open
+
+View releases and roll back
+
+    heroku releases
+    heroku releases:rollback v2
+
+Dump data to json [Source](https://baxeico.wordpress.com/2016/05/18/how-to-migrate-your-existing-django-project-to-heroku/)
+
+    python manage.py dumpdata yourapp > yourapp/fixtures/app_data.json
+
+Load data back (will look in all appropriate directories, and file type optional)
+
+    heroku run python manage.py loaddata app_data
 
 ## Dependencies
 
