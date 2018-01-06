@@ -28,8 +28,12 @@
 * file-icons
 * highlight-selected
 * minimap
+* minimap-bookmarks
+* minimap-cursorline
+* minimap-fine-and-replace
 * minimap-git-diff
 * minimap-highlight-selected
+* minimap-selection
 * git-plus - `ctrl`+`shift`+`H` to open pallet
 * git-blame - `ctrl`+`B`
 * git-status - `ctrl`+`shift`+`S` to toggle
