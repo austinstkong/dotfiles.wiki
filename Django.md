@@ -32,6 +32,28 @@ Migrate database
     python manage.py sqlmigrate polls 0001
     python manage.py migrate
 
+## Dump and load database to `json`
+
+For a specific app [Source 1](https://baxeico.wordpress.com/2016/05/18/how-to-migrate-your-existing-django-project-to-heroku/)
+
+    python manage.py dumpdata yourapp > yourapp/fixtures/app_data.json
+
+For all registered users
+
+    python manage.py dumpdata auth.user > fixtures/auth_data.json
+
+For all data
+
+    python manage.py dumpdata > fixtures/db.json
+
+For all data to restore a fresh db to prevent errors [Source 2](https://coderwall.com/p/mvsoyg/django-dumpdata-and-loaddata)
+
+    ./manage.py dumpdata --exclude auth.permission --exclude contenttypes > db.json
+
+Load data back (will look in all appropriate directories, and file type optional)
+
+    python manage.py loaddata db
+
 Run a local test server  at http://127.0.0.1:8000
 
     python manage.py runserver
@@ -110,14 +132,6 @@ View releases and roll back
 
     heroku releases
     heroku releases:rollback v2
-
-Dump data to json [Source](https://baxeico.wordpress.com/2016/05/18/how-to-migrate-your-existing-django-project-to-heroku/)
-
-    python manage.py dumpdata yourapp > yourapp/fixtures/app_data.json
-
-Load data back (will look in all appropriate directories, and file type optional)
-
-    heroku run python manage.py loaddata app_data
 
 ## Dependencies
 
