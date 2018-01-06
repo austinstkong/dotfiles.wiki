@@ -13,10 +13,12 @@
 * `ctrl`+`shift`+`D` Duplicate line
 * `ctrl`+`shift`+`K` Delete line
 
-# Packages to get
+# Packages
 
 * language-fortran
 * language-matlab
+* language-latex
+* latex-completion
 * atom-json-editor
 * pretty-json
 * color-picker - `ctrl`+`alt`+`C` to trigger
