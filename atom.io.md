@@ -22,10 +22,16 @@
 * color-picker - `ctrl`+`alt`+`C` to trigger
 * atom-django
 * django-templates
+* atom-beautify
+* file-icons
+* highlight-selected
 * minimap
 * minimap-git-diff
+* minimap-highlight-selected
 * git-plus - `ctrl`+`shift`+`H` to open pallet
+* git-blame - `ctrl`+`B`
 * git-status - `ctrl`+`shift`+`S` to toggle
+* git-time-machine
 * merge-conflicts
 * platformio-ide-terminal
 
