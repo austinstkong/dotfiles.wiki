@@ -15,6 +15,7 @@
   * [zsh](zsh)
   * [tmux](tmux)
   * [Ranger](Ranger)
+  * [7zip](7zip-on-Linux)
   * [Things to install](Things-to-install)
   * [Passwordless ssh](Passwordless-ssh)
 * HPC job managers
