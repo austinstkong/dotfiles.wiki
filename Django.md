@@ -5,18 +5,20 @@
     sudo apt install python3-pip
     sudo pip3 install Django
     python3 -m django --version
+    python -c "import django; print(django.__path__)"
 
 ## Virtual environment
 
-`pip3 install virtualenv`
+    pip3 install virtualenv
 
 Create environment
 
     virtualenv --python=`which python3` ~/.virtualenvs/djangodev
+    virtualenv venv
 
-Activate env `source ~/.virtualenvs/djangodev/bin/activate`
+Activate venv `source ~/.virtualenvs/djangodev/bin/activate`
 
-Deactivate env `deactivate`
+Deactivate venv `deactivate`
 
 ## Creating a project
 
@@ -24,7 +26,7 @@ Deactivate env `deactivate`
 
 Create an app
 
-    python manage.py startapp polls
+    python manage.py startapp appname
 
 Migrate database
 
@@ -76,7 +78,27 @@ Find missing static files and see where they are pulled from
 
     django-admin findstatic staticfile [staticfile ...]
 
-# Django on [Heroku](https://www.heroku.com)
+## Preparing for deployment
+
+[Source](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Django/Deployment)
+
+    python3 manage.py check --deploy
+
+Set `DEBUG=False`
+
+    DEBUG = bool( os.environ.get('DJANGO_DEBUG', True) )
+
+Set `SECRET_KEY` as an environment variable
+
+    SECRET_KEY = os.environ['SECRET_KEY']
+    with open('/etc/secret_key.txt') as f:
+        SECRET_KEY = f.read().strip()
+
+Collect static files
+
+    python manage.py collectstatic
+
+# Dploying Django on [Heroku](https://www.heroku.com)
 
 [Getting Started on Heroku with Python](https://devcenter.heroku.com/articles/getting-started-with-python)
 
@@ -93,9 +115,16 @@ Procfile
     web: gunicorn myproject.wsgi --log-file -
 
 
-In an existing `git` repo, creates an appropriate remote
+In an existing `git` repo, creates an appropriate remote to push to heroku
 
     heroku create
+    git [push|pull] heroku master
+
+Setup remote database
+
+    heroku run python manage.py makemigrations
+    heroku run python manage.py migrate
+    heroku run python manage.py createsuperuser
 
 Run local server
 
@@ -105,15 +134,6 @@ One-off dynos (remote terminal)
 
     heroku run [bash|python]
     heroku run python manage.py shell
-
-Manage staticfiles
-
-    python manage.py collectstatic
-
-Setup remote db
-
-    heroku run python manage.py makemigrations
-    heroku run python manage.py migrate
 
 Check/manage resources
 
@@ -126,24 +146,25 @@ View logs
     heroku logs --tail
 
 Open app
+
     heroku open
 
-View releases and roll back
+View releases and rollback
 
     heroku releases
     heroku releases:rollback v2
 
 ## Dependencies
 
-Required to run on heroku
+Required dependencies to deploy on heroku
 
-    pip install gunicorn dj-database-url whitenoise psycopg2
+    pip install gunicorn dj-database-url whitenoise psycopg2 django-toolbelt
 
-Create list
+Create dependencies  list
 
     pip freeze > requirements.txt
 
-Install from list
+Install dependencies list
 
     pip install -r requirements.txt
 
