@@ -50,6 +50,7 @@
   * minimap-git-diff
   * minimap-highlight-selected
   * minimap-selection
+  * minimap-autohide
 * git-plus - `ctrl`+`shift`+`H` to open pallet
 * git-blame - `ctrl`+`B`
 * git-status - `ctrl`+`shift`+`S` to toggle
