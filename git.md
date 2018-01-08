@@ -243,3 +243,12 @@ Look at origin details
 [Update origin URL](https://help.github.com/articles/changing-a-remote-s-url/)
 
     git remote set-url origin <URL>
+
+# More alias from z1024
+
+    alias.commend=commit --amend --no-edit
+    alias.glog=log --graph --abbrev-commit --decorate --all --format=format:"%C(auto)%h - %C(bold cyan)%aD%Creset - %an %C(green)(%ar) %C(auto)%d%n%s"
+    alias.graph=log --all --oneline --decorate --graph
+    alias.new=!git init && git commit -m Root
+    alias.please=push --force-with-lease
+    alias.stat=status --short --branch
