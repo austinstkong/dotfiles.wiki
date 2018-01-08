@@ -7,3 +7,9 @@ Create symbolic link
 Change to drive `D:`
 
     D:
+
+# Terminals
+
+* [PuTTY](PuTTY)
+* [MobaXterm](https://mobaxterm.mobatek.net/)
+* [SecureCRT](https://www.vandyke.com/products/securecrt/index.html)
