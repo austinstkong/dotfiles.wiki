@@ -6,6 +6,7 @@
   * [atom.io](atom.io)
   * [Vi IMproved](vim)
   * [GNU Emacs](emacs)
+  * [LaTeX](LaTeX)
 * [MS Windows Stuff](MS-Windows-Stuff)
   * [PuTTY](PuTTY)
 * [Unix Stuff](Unix-Stuff)
