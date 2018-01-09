@@ -98,7 +98,7 @@ Collect static files
 
     python manage.py collectstatic
 
-# Dploying Django on [Heroku](https://www.heroku.com)
+# Deploying Django on [Heroku](https://www.heroku.com)
 
 [Getting Started on Heroku with Python](https://devcenter.heroku.com/articles/getting-started-with-python)
 
@@ -173,10 +173,20 @@ Install dependencies list
 
     pip install -r requirements.txt
 
-# Django on [Python Anywhere](https://www.pythonanywhere.com/)
+# Deploying Django on [Python Anywhere](https://www.pythonanywhere.com/)
 
 * [Set up Virtualenv](https://help.pythonanywhere.com/pages/Virtualenvs)
 * [Set environmment variables](https://help.pythonanywhere.com/pages/environment-variables-for-web-apps/)
   * For the web app, set it inside its WSGI configuration file.
 
 If `DEBUG=False`, remember to run `python manage.py collectstatic`.
+
+# Deploying Django on [Google Cloud App Engine](https://cloud.google.com/)
+
+* https://cloud.google.com/sdk/docs/
+* https://cloud.google.com/python/django/
+* https://cloud.google.com/python/django/flexible-environment
+
+# Deploying Django on [AWS Elastic Beanstalk](https://aws.amazon.com/)
+
+* https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-django.html
