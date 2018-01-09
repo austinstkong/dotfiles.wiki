@@ -177,3 +177,6 @@ Install dependencies list
 
 * [Set up Virtualenv](https://help.pythonanywhere.com/pages/Virtualenvs)
 * [Set environmment variables](https://help.pythonanywhere.com/pages/environment-variables-for-web-apps/)
+  * For the web app, set it inside its WSGI configuration file.
+
+If `DEBUG=False`, remember to run `python manage.py collectstatic`.
