@@ -457,3 +457,7 @@ List open files
 ## Link dump
 
 [Conquering the command line](http://conqueringthecommandline.com/book/frontmatter)
+
+# Misc
+
+Wierd time zone issues? Windows expects the hardware clock to be local time. Linux expects it to be UTC. [Read more](https://wiki.archlinux.org/index.php/Time#UTC_in_Windows).
