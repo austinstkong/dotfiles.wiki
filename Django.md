@@ -126,7 +126,7 @@ Setup remote database
     heroku run python manage.py migrate
     heroku run python manage.py createsuperuser
 
-Run local server
+Run local server [Read more](https://devcenter.heroku.com/articles/heroku-local)
 
     heroku local web
 
@@ -154,7 +154,7 @@ View releases and rollback
     heroku releases
     heroku releases:rollback v2
 
-Environment Variables
+Environment Variables [read more](https://devcenter.heroku.com/articles/config-vars)
 
     heroku config
     heroku config:set DJANGO_DEBUG=''
