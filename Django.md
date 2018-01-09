@@ -154,6 +154,11 @@ View releases and rollback
     heroku releases
     heroku releases:rollback v2
 
+Environment Variables
+
+    heroku config
+    heroku config:set DJANGO_DEBUG=''
+
 ## Dependencies
 
 Required dependencies to deploy on heroku
@@ -170,4 +175,5 @@ Install dependencies list
 
 # Django on [Python Anywhere](https://www.pythonanywhere.com/)
 
-[set up virtualenv](https://help.pythonanywhere.com/pages/Virtualenvs)
+* [Set up Virtualenv](https://help.pythonanywhere.com/pages/Virtualenvs)
+* [Set environmment variables](https://help.pythonanywhere.com/pages/environment-variables-for-web-apps/)
