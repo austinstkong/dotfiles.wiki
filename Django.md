@@ -94,7 +94,7 @@ Set `SECRET_KEY` as an environment variable
     with open('/etc/secret_key.txt') as f:
         SECRET_KEY = f.read().strip()
 
-Collect static files
+Collect static files (required to run in a production environment, `DEBUG=False`)
 
     python manage.py collectstatic
 
@@ -105,7 +105,7 @@ Collect static files
 * [Configuring Django app](https://devcenter.heroku.com/articles/django-app-configuration/)
 * [Deploying Python on Heroku](https://devcenter.heroku.com/articles/deploying-python)
 
-Create a project with
+Create a project with preconfigured settings for deployment on heroku
 
     django-admin startproject --template=https://github.com/heroku/heroku-django-template/archive/master.zip --name=Procfile  mysite
 
