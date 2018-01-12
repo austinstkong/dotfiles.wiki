@@ -100,11 +100,10 @@ Collect static files
 
 # Deploying Django on [Heroku](https://www.heroku.com)
 
-[Getting Started on Heroku with Python](https://devcenter.heroku.com/articles/getting-started-with-python)
-
-[Configuring Django app](https://devcenter.heroku.com/articles/django-app-configuration/)
-
-[Deploying Python on Heroku](https://devcenter.heroku.com/articles/deploying-python)
+* [Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli-commands)
+* [Getting Started on Heroku with Python](https://devcenter.heroku.com/articles/getting-started-with-python)
+* [Configuring Django app](https://devcenter.heroku.com/articles/django-app-configuration/)
+* [Deploying Python on Heroku](https://devcenter.heroku.com/articles/deploying-python)
 
 Create a project with
 
@@ -114,13 +113,19 @@ Procfile
 
     web: gunicorn myproject.wsgi --log-file -
 
+Create a new heroku app from the command line
 
-In an existing `git` repo, creates an appropriate remote to push to heroku
+    heroku create appname
 
-    heroku create
-    git [push|pull] heroku master
+For an existing `git` repo and existing app, use this command to create an appropriate remote to push to heroku for deployment (if automatic push deployment is not configured)
 
-Setup remote database
+    heroku git:remote -a appname
+
+Deploy to heroku with
+
+    git push heroku master
+
+Setup remote database (migrate a local one with `loaddata`, see above)
 
     heroku run python manage.py makemigrations
     heroku run python manage.py migrate
