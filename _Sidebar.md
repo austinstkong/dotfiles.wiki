@@ -19,6 +19,7 @@
   * [7zip](7zip-on-Linux)
   * [Things to install](Things-to-install)
   * [Passwordless ssh](Passwordless-ssh)
+  * [Users and permissions](Users-and-permissions)
 * HPC job managers
   * [SLURM](SLURM)
   * [PBS](PBS)
