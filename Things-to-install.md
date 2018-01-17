@@ -1,5 +1,13 @@
 # `apt-get`
 
+Essentials
+
+    apt install zsh git vim tmux git
+
+Python/Django server
+
+    apt install python3 python3-pip python3-dev virtualenv nginx postgresql postgresql-contrib libpq-dev
+
 Everything?
 
     sudo apt-get install zsh vim tmux ranger git gitk gitg git-gui geany meld octave gfortran libopenmpi1.6 libopenmpi-dev openmpi-bin openmpi-doc
