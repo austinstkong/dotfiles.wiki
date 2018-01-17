@@ -1,6 +1,8 @@
 [Home](Home)
 
 * [Django](Django)
+  * [Depolying Django](Depolying-Django)
+  * [Setting up Django on Ubuntu](Setting-up-Django-on-Ubuntu)
 * [git](git)
 * Text editors
   * [atom.io](atom.io)
