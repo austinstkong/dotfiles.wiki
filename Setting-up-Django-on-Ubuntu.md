@@ -1,4 +1,4 @@
-Based on [Vultur](https://www.vultr.com/docs/setup-django-on-debian-8) and [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-debian-8) guide.
+Based on [Vultr](https://www.vultr.com/docs/setup-django-on-debian-8) and [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-debian-8) guide.
 
 # Install prerequisites
 
@@ -167,7 +167,7 @@ Using a free certificate from [Let's Encyrpt](https://letsencrypt.org/) with [Ce
 
 * [Digital Ocean guide](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-debian-8)
 * Self signed keys
-  * [Vultur](https://www.vultr.com/docs/how-to-secure-your-nginx-powered-website-using-ssl-and-secure-ciphers)
+  * [Vultr](https://www.vultr.com/docs/how-to-secure-your-nginx-powered-website-using-ssl-and-secure-ciphers)
   * [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-nginx-on-debian-8)
 
 Add repository and install.
