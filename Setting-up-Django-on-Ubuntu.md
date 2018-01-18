@@ -4,6 +4,11 @@ Based on [Vultr](https://www.vultr.com/docs/setup-django-on-debian-8) and [Digit
 
     $ apt-get install python3-pip python3-dev virtualenv nginx postgresql postgresql-contrib libpq-dev
 
+Set time zone
+
+    $ timedatectl
+    $ timedatectl set-timezone Australia/Sydney
+
 # Setup PostgreSQL database
 
 Log into the user `postgres`.
