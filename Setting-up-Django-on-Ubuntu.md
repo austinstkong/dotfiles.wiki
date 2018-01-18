@@ -145,7 +145,7 @@ Enable and start Gunicorn services:
 
 # Configure Nginx
 
-Create `/etc/nginx/sites-available/projectname`. Check to see if the default nginx site conflicts with the port.
+Create `/etc/nginx/sites-available/projectname`. Check to see if the default nginx site conflicts with the port. [Read more](https://www.digitalocean.com/community/tutorials/how-to-configure-nginx-to-use-custom-error-pages-on-ubuntu-14-04)
 
 ```
 server {
