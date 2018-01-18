@@ -3,7 +3,7 @@ Based on [Vultr](https://www.vultr.com/docs/setup-django-on-debian-8) and [Digit
 1. [Install prerequisites](Setting-up-Django-on-Ubuntu#install-prerequisites)
 2. [PostgreSQL](Setting-up-Django-on-Ubuntu#postgresql)
 3. [Django](Setting-up-Django-on-Ubuntu#django)
-4. [Grunicorn](Setting-up-Django-on-Ubuntu#gunicorn)
+4. [Gunicorn](Setting-up-Django-on-Ubuntu#gunicorn)
 5. [Nginx](Setting-up-Django-on-Ubuntu#nginx)
 6. [Miscellaneous](Setting-up-Django-on-Ubuntu#miscellaneous)
 7. [Maintenance](Setting-up-Django-on-Ubuntu#maintenance)
