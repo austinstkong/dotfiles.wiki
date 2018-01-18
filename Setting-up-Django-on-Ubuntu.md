@@ -1,13 +1,13 @@
 Based on [Vultr](https://www.vultr.com/docs/setup-django-on-debian-8) and [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-debian-8) guide.
 
-1. [Install prerequisites](Setting-up-Django-on-Ubuntu#Install-prerequisites)
-2. [PostgreSQL](Setting-up-Django-on-Ubuntu#PostgreSQL)
-3. [Django](Setting-up-Django-on-Ubuntu#Django)
-4. [Grunicorn](Setting-up-Django-on-Ubuntu#Grunicorn)
-5. [Nginx](Setting-up-Django-on-Ubuntu#Nginx)
-6. [Miscellaneous](Setting-up-Django-on-Ubuntu#Miscellaneous)
-7. [Maintenance](Setting-up-Django-on-Ubuntu#Maintenance)
-8. [Setup SSL certificate](Setting-up-Django-on-Ubuntu#Setup-SSL-certificate)
+1. [Install prerequisites](Setting-up-Django-on-Ubuntu#install-prerequisites)
+2. [PostgreSQL](Setting-up-Django-on-Ubuntu#postgresql)
+3. [Django](Setting-up-Django-on-Ubuntu#django)
+4. [Grunicorn](Setting-up-Django-on-Ubuntu#gunicorn)
+5. [Nginx](Setting-up-Django-on-Ubuntu#nginx)
+6. [Miscellaneous](Setting-up-Django-on-Ubuntu#miscellaneous)
+7. [Maintenance](Setting-up-Django-on-Ubuntu#maintenance)
+8. [Setup SSL certificate](Setting-up-Django-on-Ubuntu#setup-ssl-certificate)
 # Install prerequisites
 
     $ apt-get install python3-pip python3-dev virtualenv nginx postgresql postgresql-contrib libpq-dev
