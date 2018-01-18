@@ -9,6 +9,14 @@ Set time zone
     $ timedatectl
     $ timedatectl set-timezone Australia/Sydney
 
+## Monitoring
+
+[Cockpit](http://cockpit-project.org/)
+
+    $ sudo apt-get install cockpit
+
+Access at `https://ip-address-of-machine:9090`
+
 # Setup PostgreSQL database
 
 Log into the user `postgres`.
