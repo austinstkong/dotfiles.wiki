@@ -1,5 +1,13 @@
 Based on [Vultr](https://www.vultr.com/docs/setup-django-on-debian-8) and [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-debian-8) guide.
 
+1. [Install prerequisites](Setting-up-Django-on-Ubuntu#Install-prerequisites)
+2. [PostgreSQL](Setting-up-Django-on-Ubuntu#PostgreSQL)
+3. [Django](Setting-up-Django-on-Ubuntu#Django)
+4. [Grunicorn](Setting-up-Django-on-Ubuntu#Grunicorn)
+5. [Nginx](Setting-up-Django-on-Ubuntu#Nginx)
+6. [Miscellaneous](Setting-up-Django-on-Ubuntu#Miscellaneous)
+7. [Maintenance](Setting-up-Django-on-Ubuntu#Maintenance)
+8. [Setup SSL certificate](Setting-up-Django-on-Ubuntu#Setup-SSL-certificate)
 # Install prerequisites
 
     $ apt-get install python3-pip python3-dev virtualenv nginx postgresql postgresql-contrib libpq-dev
@@ -42,7 +50,9 @@ Configure and compile
 
 Access at `https://ip-address-of-machine:9090`
 
-# Setup PostgreSQL database
+# PostgreSQL
+
+## Setup database
 
 Log into the user `postgres`.
 
@@ -52,7 +62,7 @@ Create a new database.
 
     $ createdb dbname
 
-Create a user for the new database.
+Create a user for the new database and set a password.
 
     $ createuser -P dbuser
 
@@ -68,7 +78,31 @@ Enable and start PostgreSQL:
     $ systemctl enable postgresql
     $ systemctl start postgresql
 
-# Setup Django project
+## Backing up and restoring database
+
+* [Documentation](https://www.postgresql.org/docs/9.1/static/backup-dump.html)
+* [Read more](http://deephacks.com/articles/entry/django-backups-dumpdata-versus-sql-dump-postgresql-and-mysql/)
+
+Login as `postgres` and navigate to `/tmp` for permission reasons
+
+    $ sudo -u postgres -s
+    $ cd /tmp
+    $ pg_dump dbname > dump.sq
+
+To wipe existing database (user may still exist if manually wiping)
+
+    $ psql
+    postgres=# DROP DATABASE dbname;
+    postgres=# CREATE USER dbuser WITH PASSWORD dbpass;
+    postgres=# CREATE DATABASE dbname;
+    postgres=# GRANT ALL PRIVILEGES ON DATABASE dbname TO dbuser;
+    postgres=# \q
+
+Restore a backup. Close all connections to db first before restoring (kill Gunicorn/Django services)
+
+    $ psql dbname < dump.sql
+
+# Django
 
 ## Setup virtual environment
 
@@ -99,7 +133,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'dbname',
         'USER': 'dbuser',
-        'PASSWORD': 'password you set',
+        'PASSWORD': 'dbpassword',
         'HOST': 'localhost',
         'PORT': ''
     }
@@ -119,18 +153,18 @@ _Note: Once nginx is configured, the test server can be run to be visible extern
 
     $ python manage.py loaddata runserver
 
-# Configure Gunicorn
+# Gunicorn
 
 Create `/etc/systemd/system/gunicorn.service`. May reqiure `sudo`.
 
 ```
 [Unit]
-Description=Django with Gunicorn
+Description=Gunicorn for Django
 After=network.target
 
 [Service]
-User=root
-Group=root
+User=user
+Group=www-data
 WorkingDirectory=/pathto/projectname/
 ExecStart=/pathto/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 projectname.wsgi:application
 
@@ -143,7 +177,9 @@ Enable and start Gunicorn services:
     $ sudo systemctl enable gunicorn
     $ sudo systemctl start gunicorn
 
-# Configure Nginx
+# Nginx
+
+## Configurations
 
 Create `/etc/nginx/sites-available/projectname`. Check to see if the default nginx site conflicts with the port. [Read more](https://www.digitalocean.com/community/tutorials/how-to-configure-nginx-to-use-custom-error-pages-on-ubuntu-14-04)
 
@@ -216,11 +252,13 @@ error_page 500 502 503 504 /custom_50x.html;
         }
 ```
 
-# DNS settings
+# Miscellaneous
+
+## DNS settings
 
 Setup a `A Record` to point domain name to the IP address of the server
 
-# Firewall settings
+## Firewall settings
 
 Allow ports `80` (http), `443` (https), and `22` (ssh)
 
