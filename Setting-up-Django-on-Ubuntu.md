@@ -181,6 +181,23 @@ Enable and start Nginx:
     $ systemctl enable nginx
     $ systemctl start nginx
 
+## 413 Request Entity Too Large
+
+Error when trying to upload files [Docs](http://nginx.org/en/docs/http/ngx_http_core_module.html#client_max_body_size) [Fix](https://www.cyberciti.biz/faq/linux-unix-bsd-nginx-413-request-entity-too-large/)
+
+    $ sudo nano /etc/nginx/nginx.conf
+
+Add the following line to `http` or `server` or `location` context to increase the size limit in `nginx.conf`
+
+```
+# set client body size to 100MB
+client_max_body_size 100M;
+```
+
+And restart the service
+
+    $ sudo systemctl reload nginx
+
 # DNS settings
 
 Setup a `A Record` to point domain name to the IP address of the server
