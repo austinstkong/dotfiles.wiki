@@ -198,6 +198,24 @@ And restart the service
 
     $ sudo systemctl reload nginx
 
+
+## Custom error pages
+
+Add this under `server` to `/etc/nginx/sites-available/projectname`
+
+```
+error_page 404 /custom_404.html;
+        location = /custom_404.html {
+                root /usr/share/nginx/html;
+                internal;
+        }
+error_page 500 502 503 504 /custom_50x.html;
+        location = /custom_50x.html {
+                root /usr/share/nginx/html;
+                internal;
+        }
+```
+
 # DNS settings
 
 Setup a `A Record` to point domain name to the IP address of the server
