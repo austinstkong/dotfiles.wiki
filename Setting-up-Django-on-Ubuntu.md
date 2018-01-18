@@ -9,6 +9,31 @@ Set time zone
     $ timedatectl
     $ timedatectl set-timezone Australia/Sydney
 
+## Compiling latest Python from source
+
+    $ wget https://www.python.org/ftp/python/3.6.4/Python-3.6.4.tar.xz
+    $ tar xf Python-3.6.4.tar.xz
+
+Install prerequisites
+
+    $ sudo apt-get build-dep python
+
+Or explicitly
+
+    $ sudo apt-get install build-essential libssl-dev zlib1g-dev libncurses5-dev libreadline-dev
+libgdbm-dev libdb5.3-dev libbz2-dev liblzma-dev libsqlite3-dev libffi-dev tcl-dev tk tk-dev xz-utils 
+
+Might also need ? 
+
+   $ sudo apt-get install lzma lzma-dev llvm
+
+Configure and compile
+
+    $ ./configure
+    $ make -s -j2 #-j controls the number of cores used
+    $ make test
+    $ sudo make install
+
 ## Monitoring
 
 [Cockpit](http://cockpit-project.org/)
