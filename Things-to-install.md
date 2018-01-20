@@ -2,7 +2,7 @@
 
 Essentials
 
-    apt install zsh git vim tmux git
+    apt install zsh vim tmux git
 
 Python/Django server
 
