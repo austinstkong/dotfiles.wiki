@@ -37,6 +37,10 @@ Migrate database
     $ python manage.py sqlmigrate polls 0001
     $ python manage.py migrate
 
+To empty out a db
+
+    $ python manage.py flush
+
 ## Dump and load database to `json`
 
 For a specific app [Read more](https://baxeico.wordpress.com/2016/05/18/how-to-migrate-your-existing-django-project-to-heroku/)
