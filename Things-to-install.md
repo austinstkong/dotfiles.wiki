@@ -38,13 +38,3 @@ Fortran and OpenMPI
 ## Search for packages
 
     apt-cache search keywords
-
-# Others
- - [VLC](http://www.videolan.org/vlc/)
- - [7zip](http://www.7-zip.org/download.html)
- - [Gimp](https://www.gimp.org/)
- - [PuTTY](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)
- - [WinSCP](https://winscp.net/eng/download.php)
- - [Filezilla](https://filezilla-project.org/download.php?type=client)
- - [Sublime Text](https://www.sublimetext.com/)
- - [atom.io](https://atom.io/)
