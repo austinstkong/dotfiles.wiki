@@ -115,7 +115,7 @@ Install these minimum requirements:
 
 or for an existing project
 
-    $ pip install requirements.txt
+    $ pip install -r requirements.txt
 
 
 ## Configure Django
