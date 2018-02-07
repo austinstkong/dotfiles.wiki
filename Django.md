@@ -89,6 +89,12 @@ Find missing static files and see where they are pulled from
 
 https://medium.com/@ayarshabeer/django-best-practice-settings-file-for-multiple-environments-6d71c6966ee2
 
+## Updating Django
+
+https://docs.djangoproject.com/en/2.0/howto/upgrade-version/
+
+`pip install -U Django`
+
 ## Preparing for deployment
 
 * [Documentation](https://docs.djangoproject.com/en/2.0/howto/deployment/)
@@ -105,6 +111,9 @@ Set `DEBUG=False` in `settings.py`
 Set `SECRET_KEY` as an environment variable
 
     SECRET_KEY = os.environ['SECRET_KEY']
+
+Set `SECRET_KEY` as a file
+
     with open('/etc/secret_key.txt') as f:
         SECRET_KEY = f.read().strip()
 
