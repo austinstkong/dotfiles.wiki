@@ -85,6 +85,10 @@ Find missing static files and see where they are pulled from
 
     $ django-admin findstatic staticfile [staticfile ...]
 
+## Split `settings.py` for multiple environments
+
+https://medium.com/@ayarshabeer/django-best-practice-settings-file-for-multiple-environments-6d71c6966ee2
+
 ## Preparing for deployment
 
 * [Documentation](https://docs.djangoproject.com/en/2.0/howto/deployment/)
