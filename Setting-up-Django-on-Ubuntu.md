@@ -113,9 +113,14 @@ Install these minimum requirements:
 
     $ pip install django gunicorn psycopg2
 
-Create a new one or `git` clone an exisiting one
+or for an existing project
+
+    $ pip install requirements.txt
+
 
 ## Configure Django
+
+Create a new one or `git` clone an existing one
 
 Modify `settings.py` as follows:
 
