@@ -78,6 +78,10 @@ Create a user for the new database and set a password.
 
     $ createuser -P dbuser
 
+To change a user's password
+
+    postgres=# \password postgres
+
 Grant user access to the database.
 
     $ psql
