@@ -277,6 +277,8 @@ error_page 500 502 503 504 /custom_50x.html;
 
 [Source](https://www.digitalocean.com/community/questions/how-can-i-have-multiple-django-projects-in-a-droplet)
 
+Alternative reading [1](http://michal.karzynski.pl/blog/2013/06/09/django-nginx-gunicorn-virtualenv-supervisor/) [2](http://michal.karzynski.pl/blog/2013/10/29/serving-multiple-django-applications-with-nginx-gunicorn-supervisor/)
+
 ```
 upstream app_server_one {
     server 127.0.0.1:9000 fail_timeout=0;
