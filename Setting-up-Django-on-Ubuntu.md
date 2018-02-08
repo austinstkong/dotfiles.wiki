@@ -87,7 +87,7 @@ Login as `postgres` and navigate to `/tmp` for permission reasons
 
     $ sudo -u postgres -s
     $ cd /tmp
-    $ pg_dump dbname > dump.sq
+    $ pg_dump dbname > dump.sql
 
 To wipe existing database (user may still exist if manually wiping)
 
