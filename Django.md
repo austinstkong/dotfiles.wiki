@@ -87,7 +87,13 @@ Find missing static files and see where they are pulled from
 
 ## Split `settings.py` for multiple environments
 
-https://medium.com/@ayarshabeer/django-best-practice-settings-file-for-multiple-environments-6d71c6966ee2
+Source [1](https://medium.com/@ayarshabeer/django-best-practice-settings-file-for-multiple-environments-6d71c6966ee2) [2](https://simpleisbetterthancomplex.com/tips/2017/07/03/django-tip-20-working-with-multiple-settings-modules.html)
+
+Specify settings file with `runserver`. Use `.` if settings is in a module/folder, else it is the file name
+
+    $ python manage.py runserver --settings=mysite.settings.local
+
+For a permanent specification, modify the environment variable `DJANGO_SETTINGS_MODULE` in `manage.py` or `wsgi.py`.
 
 ## Updating Django
 
