@@ -80,7 +80,7 @@ Create a user for the new database and set a password.
 
 To change a user's password
 
-    postgres=# \password postgres
+    postgres=# \password dbuser
 
 Grant user access to the database.
 
@@ -336,13 +336,21 @@ Allow ports `80` (http), `443` (https), and `22` (ssh)
 
 # Maintenance
 
+List all running services
+
+    $ sudo systemctl 
+
+List services that have failed to run
+
+    $ sudo systemctl --failed
+
 Check status of running services
 
     $ sudo systemctl status gunicorn
 
 Appropriate services must be restarted if configuration files are changed.
 
-    $ systemctl restart gunicorn
+    $ sudo systemctl restart gunicorn
 
 # Setup SSL certificate
 
