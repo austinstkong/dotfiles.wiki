@@ -50,6 +50,18 @@ Configure and compile
 
 Access at `https://ip-address-of-machine:9090`
 
+### Setting up a Let's encrypt certificate
+
+* [Apache](https://github.com/cockpit-project/cockpit/wiki/Proxying-Cockpit-over-Apache-with-LetsEncrypt)
+* [Nginx](https://github.com/cockpit-project/cockpit/wiki/Proxying-Cockpit-over-NGINX)
+
+```
+cat /etc/letsencrypt/live/cockpit.your-domain.com/fullchain.pem >> /etc/cockpit/ws-certs.d/1-my-cert.cert
+cat /etc/letsencrypt/live/cockpit.your-domain.com/privkey.pem >> /etc/cockpit/ws-certs.d/1-my-cert.cert
+```
+
+You will need to do this every time the certificate gets renewed (every 3 months).
+
 # PostgreSQL
 
 ## Setup database
