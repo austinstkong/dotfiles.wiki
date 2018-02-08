@@ -240,7 +240,7 @@ Error when trying to upload files [Docs](http://nginx.org/en/docs/http/ngx_http_
 
     $ sudo nano /etc/nginx/nginx.conf
 
-Add the following line to `http` or `server` or `location` context to increase the size limit in `nginx.conf`
+Add the following line to `http` or `server` or `location` context to increase the size limit in `nginx.conf` or the actual nginx site.
 
 ```
 # set client body size to 100MB
@@ -267,6 +267,57 @@ error_page 500 502 503 504 /custom_50x.html;
                 root /usr/share/nginx/html;
                 internal;
         }
+```
+
+## Running multiple sites
+
+[Source](https://www.digitalocean.com/community/questions/how-can-i-have-multiple-django-projects-in-a-droplet)
+
+```
+upstream app_server_one {
+    server 127.0.0.1:9000 fail_timeout=0;
+}
+
+upstream app_server_two {
+    server 127.0.0.1:7000 fail_timeout=0;
+}
+
+server {
+    listen 80 default_server;
+    server_name: example.com;
+    root /var/www//html;
+    index index.html index.htm;
+
+   # [snip...]
+}
+
+server {
+    listen 80;
+    server_name app1.example.com;
+
+   # [snip...]
+
+    location / {
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+        proxy_pass http://app_server_one;
+    }
+}
+
+server {
+    listen 80;
+    server_name app2.example.com;
+
+   # [snip...]
+
+    location / {
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header Host $http_host;
+        proxy_redirect off;
+        proxy_pass http://app_server_two;
+    }
+}
 ```
 
 # Miscellaneous
