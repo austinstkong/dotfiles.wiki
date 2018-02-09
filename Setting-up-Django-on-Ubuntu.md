@@ -336,6 +336,11 @@ See who is using ports
 
     $ sudo netstat -tulpn #TCP UDP listening program numeric
     $ sudo fuser -k 443/tcp
+    $ lsof -i :80
+
+Kill offending process
+
+    $ sudo kill -2 <PID>
 
 # Miscellaneous
 
