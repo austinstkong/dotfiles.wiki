@@ -64,6 +64,12 @@ Environment Variables [read more](https://devcenter.heroku.com/articles/config-v
     heroku config
     heroku config:set DJANGO_DEBUG=''
 
+Generate a new `SECRET_KEY`
+
+[Source](https://gist.github.com/ndarville/3452907#gistcomment-1859001)
+
+    heroku config:set SECRET_KEY=$(python -c 'import random; import string; print("".join([random.SystemRandom().choice("{}{}{}".format(string.ascii_letters, string.digits, string.punctuation)) for i in range(50)]))')
+
 ## Dependencies
 
 Required dependencies to deploy on heroku:
