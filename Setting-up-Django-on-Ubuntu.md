@@ -176,7 +176,9 @@ _Note: Once nginx is configured, the test server can be run to be visible extern
 
 # Gunicorn
 
-Create `/etc/systemd/system/gunicorn.service`. May reqiure `sudo`.
+[Docs](http://docs.gunicorn.org/en/latest/deploy.html)
+
+Create `/etc/systemd/system/gunicorn.service`. Reqiures `sudo`.
 
 ```
 [Unit]
@@ -330,7 +332,7 @@ server {
 
     nginx: [emerg] bind() to [::]:443 failed (98: Address already in use)
 
-Ports in `/etc/nginx/site-available/` must be unique, even if not enabled
+There can only be one server with parameter `default_server` for the `listen` directive in the configuration files. Even if the site is not enabled(?)
 
 See who is using ports
 
