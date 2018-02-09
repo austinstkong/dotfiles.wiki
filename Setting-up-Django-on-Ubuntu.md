@@ -326,6 +326,17 @@ server {
 }
 ```
 
+## Debugging
+
+    nginx: [emerg] bind() to [::]:443 failed (98: Address already in use)
+
+Ports in `/etc/nginx/site-available/` must be unique, even if not enabled
+
+See who is using ports
+
+    $ sudo netstat -tulpn #TCP UDP listening program numeric
+    $ sudo fuser -k 443/tcp
+
 # Miscellaneous
 
 ## DNS settings
@@ -338,19 +349,23 @@ Allow ports `80` (http), `443` (https), and `22` (ssh)
 
 # Maintenance
 
-List all running services
+List all services
 
-    $ sudo systemctl 
+    $ sudo systemctl --all 
 
-List services that have failed to run
+List services that have failed
 
     $ sudo systemctl --failed
+
+See extended logs
+
+    $ sudo journalctl  -xe 
 
 Check status of running services
 
     $ sudo systemctl status gunicorn
 
-Appropriate services must be restarted if configuration files are changed.
+Appropriate services need to be restarted if configuration files are changed.
 
     $ sudo systemctl restart gunicorn
 
