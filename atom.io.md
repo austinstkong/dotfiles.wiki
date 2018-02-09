@@ -43,6 +43,7 @@
 * pretty-json
 * atom-django
 * django-templates
+* click-link
 * minimap
   * minimap-bookmarks
   * minimap-cursorline
