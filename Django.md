@@ -123,6 +123,18 @@ Set `SECRET_KEY` as a file
     with open('/etc/secret_key.txt') as f:
         SECRET_KEY = f.read().strip()
 
+Generate `SECRET_KEY`
+
+[Online Generator](https://www.miniwebtool.com/django-secret-key-generator/)
+
+Built-in method
+
+    python manage.py shell -c 'from django.core.management import utils; print(utils.get_random_secret_key())'
+
+A more random(?) method [source](https://gist.github.com/ndarville/3452907)
+
+    python -c 'import random; import string; print("".join([random.SystemRandom().choice("{}{}{}".format(string.ascii_letters, string.digits, string.punctuation)) for i in range(50)]))'
+
 Collect static files (required to run in a production environment, `DEBUG=False`)
 
     $ python manage.py collectstatic
