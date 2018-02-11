@@ -138,3 +138,10 @@ A more random(?) method [source](https://gist.github.com/ndarville/3452907)
 Collect static files (required to run in a production environment, `DEBUG=False`)
 
     $ python manage.py collectstatic
+
+# Python stuff
+
+    Model.__name__
+    Model.__class__.__name__
+    Model.__dict__
+    Model._meta.verbose_name
