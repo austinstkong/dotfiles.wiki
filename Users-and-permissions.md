@@ -9,6 +9,10 @@
     $ sudo groupadd --system webapps
     $ sudo useradd --system --gid webapps --home /webapps/hello_django hello 
 
+## Add user to group
+
+    $ sudo useradd -G group user
+
 ## Sudo
 
 Add user to `sudo`ers group
@@ -23,6 +27,10 @@ Switch accounts to new user
 
     $ deluser newuser
 
+## Show group membership
+
+    $ id
+    $ groups
 
 # File permissions
 
