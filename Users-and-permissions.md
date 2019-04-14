@@ -7,11 +7,11 @@
 ## Create a new system group
 
     $ sudo groupadd --system webapps
-    $ sudo useradd --system --gid webapps --home /webapps/hello_django hello 
+    $ sudo useradd --system --gid webapps --home-dir /home/webapp1 webapp1
 
 ## Add user to group
 
-    $ sudo useradd -G group user
+    $ sudo usermod -aG group user
 
 ## Sudo
 
