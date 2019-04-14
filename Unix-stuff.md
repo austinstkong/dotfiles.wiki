@@ -1,5 +1,18 @@
 # Unix cheatsheet
 
+Install a `.deb` package
+
+```
+dkpg -i /path/to/file.deb
+```
+
+or 
+
+```
+apt install /path/to/file.deb
+```
+Use `--fix-broken` or `-f` directive to install missing dependencies
+
 ## Bash
 
 [Source](https://luv.asn.au/overheads/bash.html)
