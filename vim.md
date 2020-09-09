@@ -142,6 +142,15 @@
 	:bd      # delete file from buffer
 	:enew    # create new file or :new ?
 
+## Custom syntax highlighting
+
+Put the syntax file at `.vim/syntax/foo.vim`
+
+Create a file at `.vim/ftdetect/foo.vim` and populate with:
+
+```
+autocmd BufNewFile,BufRead *.foo,*.foo1 set filetype=foo
+```
 
 ## Misc
 
